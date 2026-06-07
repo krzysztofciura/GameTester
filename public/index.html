@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GameTester - AI Playing Agent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <!-- Marked.js do parsowania Markdowna do HTML -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+  <div class="background-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
+
+  <main class="container glass-panel">
+    <header>
+      <h1><span class="neon-text">Game</span>Tester</h1>
+      <p class="subtitle">Wizyjny Agent AI analizujący grywalność i estetykę.</p>
+    </header>
+
+    <section class="input-section">
+      <div class="input-group">
+        <input type="url" id="urlInput" placeholder="http://localhost:8080 lub wklej adres HTML5" value="http://localhost:8080" class="url-input" />
+        <select id="modelInput" title="Model AI" class="model-select">
+          <option value="gemini-3.5-flash" selected>Gemini 3.5 Flash</option>
+          <option value="gemini-2.5-pro">Gemini 2.5 Pro</option>
+          <option value="gemini-2.5-flash">Gemini 2.5 Flash</option>
+          <option value="gemini-2.0-flash">Gemini 2.0 Flash</option>
+          <option value="gemini-flash-lite-latest">Gemini Flash Lite</option>
+        </select>
+        <input type="number" id="stepsInput" value="30" min="5" max="100" title="Liczba kroków agenta" class="steps-input" style="width: 80px; padding: 12px; border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 8px; background: rgba(255, 255, 255, 0.1); color: #fff; margin-left: 10px;" />
+        <button id="startBtn" class="neon-btn">ROZPOCZNIJ TEST</button>
+        <button id="stopBtn" class="neon-btn stop-btn hidden">ZATRZYMAJ TEST</button>
+      </div>
+    </section>
+
+    <div class="dashboard grid">
+      <section class="logs-section glass-panel-inner">
+        <div class="section-header">
+          <h2>Terminal Agenta</h2>
+          <button id="copyLogsBtn" class="icon-btn" title="Skopiuj logi">📋 Kopiuj</button>
+        </div>
+        <div id="logs" class="logs-container">
+          <div class="log">System: Gotowy do rozpoczęcia testów.</div>
+        </div>
+      </section>
+
+      <section class="vision-section glass-panel-inner">
+        <h2>Wzrok Agenta (Na żywo)</h2>
+        <div class="screen-container">
+          <img id="liveScreen" src="" alt="Czekam na ekran z gry..." />
+          <div class="scanline"></div>
+        </div>
+      </section>
+    </div>
+
+    <section id="reportSection" class="report-section glass-panel-inner hidden">
+      <div class="section-header">
+        <h2>Raport Końcowy</h2>
+        <button id="copyReportBtn" class="icon-btn" title="Skopiuj surowy Markdown dla AI">📋 Kopiuj Markdown do poprawki</button>
+      </div>
+      <div id="reportContent" class="markdown-body"></div>
+    </section>
+
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>
